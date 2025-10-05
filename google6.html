@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mainpuri Education Group</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+    body { line-height:1.6; scroll-behavior:smooth; background:#f0f4f8; color:#333; }
+
+    /* Header */
+    header { background:linear-gradient(90deg,#0c4c8a,#0077b6); color:#fff; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    header h1 { font-size:1.8rem; }
+    nav a { color:#fff; margin:0 12px; text-decoration:none; font-weight:bold; transition:0.3s; }
+    nav a:hover { color:#fcd34d; transform:scale(1.1); }
+
+    /* Top Scrolling Text */
+    .top-scroll { background:#f57c00; color:#fff; padding:8px 0; overflow:hidden; position:relative; font-weight:bold; }
+    .top-scroll p { display:inline-block; padding-left:100%; animation: topScroll 20s linear infinite; }
+    @keyframes topScroll { 0% { transform:translateX(0);} 100% { transform:translateX(-100%);} }
+
+    /* Hero */
+    .hero { height:75vh; display:flex; align-items:center; justify-content:center; text-align:center; color:white; overflow:hidden; position:relative; }
+    .hero img { position:absolute; width:110%; height:100%; object-fit:cover; top:0; left:-10%; animation: heroSlide 30s linear infinite; opacity:0.8; }
+    .hero h1 { font-size:3rem; background:rgba(0,0,0,0.4); padding:20px 30px; border-radius:15px; z-index:1; position:relative; animation: fadeIn 2s ease infinite alternate; }
+    @keyframes heroSlide { 0%{left:-10%} 50%{left:-5%} 100%{left:-10%} }
+    @keyframes fadeIn { from{opacity:0.7;} to{opacity:1;} }
+
+    /* News Ticker */
+    .news-ticker { background:#0c4c8a; color:#fff; padding:12px 10px; white-space:nowrap; overflow:hidden; font-weight:bold; }
+    .news-ticker p { display:inline-block; padding-left:100%; animation: scroll 15s linear infinite; }
+    @keyframes scroll { 0% { transform:translateX(0); } 100% { transform:translateX(-100%); } }
+
+    /* Containers */
+    .container { width:90%; max-width:1200px; margin:auto; padding:3rem 0; }
+    .container h2 { text-align:center; margin-bottom:2rem; font-size:2rem; color:#0c4c8a; position:relative; }
+    .container h2::after { content:""; display:block; width:60px; height:4px; background:#f57c00; margin:8px auto; border-radius:2px; }
+
+    .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+    .card { background:white; padding:25px 20px; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.1); text-align:center; transition:0.4s; cursor:pointer; position:relative; overflow:hidden; }
+    .card:hover { transform:translateY(-10px); background:linear-gradient(135deg,#fdfbfb,#ebedee); }
+    .card h3 { margin-bottom:10px; color:#0c4c8a; font-size:1.3rem; }
+    .card p { font-size:0.95rem; color:#555; }
+    .card-details { display:none; text-align:left; margin-top:10px; font-size:0.9rem; color:#333; }
+
+    /* Carousel */
+    .carousel { position:relative; width:100%; max-width:1000px; margin:30px auto; overflow:hidden; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+    .slides { display:flex; transition:transform 1s ease; }
+    .slides img { width:100%; border-radius:15px; }
+
+    /* Updates */
+    #updates ul { list-style:none; padding-left:0; }
+    #updates li { background:linear-gradient(90deg,#f9fafb,#e2e8f0); margin:10px 0; padding:12px 15px; border-left:5px solid #0c4c8a; border-radius:8px; font-weight:500; transition:0.3s; }
+    #updates li:hover { background:linear-gradient(90deg,#fcd34d,#fbbf24); color:white; }
+
+    /* Contact */
+    #contact a { color:#0c4c8a; font-weight:bold; text-decoration:none; }
+    #contact a:hover { color:#f57c00; }
+
+    /* Chatbot */
+    #chatbot { position:fixed; bottom:20px; right:20px; width:350px; max-height:500px; background:white; border-radius:15px;
+               box-shadow:0 5px 15px rgba(0,0,0,0.2); display:none; flex-direction:column; overflow:hidden; }
+    #chatbot header { background:#0c4c8a; color:white; padding:12px; font-weight:bold; }
+    #chatbot-messages { flex:1; padding:10px; overflow-y:auto; font-size:0.9rem; }
+    #chatbot input { border:none; padding:10px; width:calc(100% - 20px); border-top:1px solid #ccc; font-size:0.9rem; }
+    .chat-toggle { position:fixed; bottom:20px; right:20px; background:#0c4c8a; color:white; padding:15px;
+                   border-radius:50%; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.3); font-size:1.3rem; transition:0.3s; }
+    .chat-toggle:hover { transform:scale(1.1); }
+
+    footer { background:#0c4c8a; color:white; text-align:center; padding:1.5rem; margin-top:3rem; font-size:0.95rem; letter-spacing:0.5px; }
+
+    /* Buttons */
+    .btn { display:inline-block; background:#0c4c8a; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:bold; transition:0.3s; margin-top:10px; }
+    .btn:hover { background:#f57c00; transform:scale(1.05); }
+  </style>
+</head>
+<body>
+
+  <!-- Top scrolling text -->
+  <div class="top-scroll"><p>🚀 Learn Coding, AI, Robotics & Competitive Exams | 🌟 Enroll Today for Free Demo Classes | 📞 Contact: +91-9876543210</p></div>
+
+  <!-- Header -->
+  <header>
+    <h1>Mainpuri Education Group</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#updates">Updates</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/919876543210" target="_blank">WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="https://source.unsplash.com/1600x700/?education,students" alt="Education">
+    <h1>Shaping the Future of Education</h1>
+  </section>
+
+  <!-- News Ticker -->
+  <div class="news-ticker">
+    <p>📢 Admissions Open 2025 | 🎓 New Coding & AI Courses Launched | 💻 Free Demo Classes Available | ☎ Call us: +91-9876543210</p>
+  </div>
+
+  <!-- About -->
+  <div class="container" id="about">
+    <h2>About Us</h2>
+    <p>Mainpuri Education Group is a premier institute providing modern and innovative learning solutions. 
+       We aim to empower learners with knowledge, technology, and life skills to succeed in today’s competitive world.</p>
+  </div>
+
+  <!-- Courses -->
+  <div class="container" id="courses">
+    <h2>Our Courses</h2>
+    <div class="features">
+      <div class="card" onclick="toggleDetails(this)">
+        <h3>Science (9th - 12th)</h3>
+        <p>NCERT-based learning with labs & practicals.</p>
+        <div class="card-details">
+          <ul>
+            <li>Physics experiments</li>
+            <li>Chemistry lab practicals</li>
+            <li>Biology interactive sessions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" onclick="toggleDetails(this)">
+        <h3>Mathematics</h3>
+        <p>Problem-solving & logical reasoning classes.</p>
+        <div class="card-details">
+          <ul>
+            <li>Algebra & Geometry workshops</li>
+            <li>Competitive math challenges</li>
+            <li>Regular doubt-solving sessions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" onclick="toggleDetails(this)">
+        <h3>Competitive Exams</h3>
+        <p>UPSC, SSC, NDA, Banking & more.</p>
+        <div class="card-details">
+          <ul>
+            <li>Exam strategy sessions</li>
+            <li>Previous year paper analysis</li>
+            <li>Mock tests & guidance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" onclick="toggleDetails(this)">
+        <h3>Technology & Coding</h3>
+        <p>Learn Python, Arduino, AI & Robotics.</p>
+        <div class="card-details">
+          <ul>
+            <li>Hands-on Arduino projects</li>
+            <li>AI & Python coding challenges</li>
+            <li>Robotics & IoT experiments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="container" id="features">
+    <h2>New Features</h2>
+    <div class="features">
+      <div class="card"><h3>🔗 Direct Links</h3><p>Get free access to <a href="https://ncert.nic.in/textbook.php" target="_blank">NCERT eBooks</a>, sample papers & notes.</p></div>
+      <div class="card"><h3>🤖 AI Chatbot</h3><p>Ask your questions anytime using our <a href="#chatbot">24x7 Chatbot</a>.</p></div>
+      <div class="card"><h3>📱 WhatsApp Support</h3><p>Quick support available via <a href="https://wa.me/919876543210" target="_blank">WhatsApp</a>.</p></div>
+      <div class="card"><h3>📅 Online Scheduler</h3><p>Book demo & live classes easily <a href="https://calendar.google.com/" target="_blank">here</a>.</p></div>
+      <div class="card"><h3>🎥 Video Lectures</h3><p>Access recorded lectures on our <a href="https://www.youtube.com/" target="_blank">YouTube Channel</a>.</p></div>
+    </div>
+  </div>
+
+  <!-- Gallery Carousel -->
+  <div class="container" id="gallery">
+    <h2>Gallery</h2>
+    <div class="carousel">
+      <div class="slides" id="slides">
+        <img src="https://source.unsplash.com/1000x400/?classroom" alt="Gallery Image 1">
+        <img src="https://source.unsplash.com/1000x400/?students" alt="Gallery Image 2">
+        <img src="https://source.unsplash.com/1000x400/?books" alt="Gallery Image 3">
+        <img src="https://source.unsplash.com/1000x400/?library" alt="Gallery Image 4">
+      </div>
+    </div>
+  </div>
+
+  <!-- Updates -->
+  <div class="container" id="updates">
+    <h2>Latest Updates</h2>
+    <ul>
+      <li>✔ Admissions for 2025 batch started (Apply Now)</li>
+      <li>✔ Free Demo Classes available for Coding & AI</li>
+      <li>✔ New Robotics Lab inaugurated</li>
+      <li>✔ Scholarship tests scheduled for December 2025</li>
+    </ul>
+  </div>
+
+  <!-- Contact -->
+  <div class="container" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: <a href="mailto:support@mainpuriedu.com">support@mainpuriedu.com</a></p>
+    <p>Phone: +91-9876543210</p>
+    <p>Location: Mainpuri, Uttar Pradesh, India</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Mainpuri Education Group. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Chatbot -->
+  <div class="chat-toggle" onclick="toggleChatbot()">💬</div>
+  <div id="chatbot">
+    <header>Chat with us</header>
+    <div id="chatbot-messages"></div>
+    <input type="text" id="chatbot-input" placeholder="Type a message..." onkeypress="sendMessage(event)">
+  </div>
+
+  <script>
+    // Courses accordion
+    function toggleDetails(card) {
+      const details = card.querySelector('.card-details');
+      details.style.display = (details.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // Chatbot
+    function toggleChatbot() {
+      const bot = document.getElementById('chatbot');
+      bot.style.display = (bot.style.display === 'flex') ? 'none' : 'flex';
+    }
+    function sendMessage(e) {
+      if (e.key === 'Enter') {
+        const input = document.getElementById('chatbot-input');
+        const messages = document.getElementById('chatbot-messages');
+        if(input.value.trim() === '') return;
+        const msg = document.createElement('div');
+        msg.textContent = "You: " + input.value;
+        messages.appendChild(msg);
+        const reply = document.createElement('div');
+        reply.textContent = "Bot: Thank you for your query, our team will respond soon!";
+        messages.appendChild(reply);
+        input.value = '';
+        messages.scrollTop = messages.scrollHeight;
+      }
+    }
+
+    // Image Carousel
+    let index = 0;
+    function showSlides() {
+      const slides = document.getElementById("slides");
+      const total = slides.children.length;
+      index++;
+      if (index >= total) index = 0;
+      slides.style.transform = `translateX(${-index * 100}%)`;
+    }
+    setInterval(showSlides, 3000);
+  </script>
+
+</body>
+</html>
